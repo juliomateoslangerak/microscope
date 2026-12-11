@@ -459,8 +459,8 @@ class _ASIStageAxis(microscope.abc.StageAxis):
         self._axis = axis
         # not a good solution as min/max are used to build the stage map in
         # mosaic etc... Maybe we just need to know it!
-        self.min_limit = 0.0
-        self.max_limit = 100000.0
+        self._min_limit = 0.0
+        self._max_limit = 100000.0
         # As detailed in ASI manual set speed to 67% of max
         max_speed = self._dev_conn.find_max_speed(self._axis)
         self.speed = None
@@ -485,7 +485,7 @@ class _ASIStageAxis(microscope.abc.StageAxis):
     @property
     def limits(self) -> microscope.AxisLimits:
         return microscope.AxisLimits(
-            lower=self.min_limit, upper=self.max_limit
+            lower=self._min_limit, upper=self._max_limit
         )
 
     #   def speed(self) -> int:
@@ -493,7 +493,7 @@ class _ASIStageAxis(microscope.abc.StageAxis):
 
     def home(self) -> None:
         self.find_limits()
-        self.move_to(self.max_limit / 2)
+        self.move_to(self._max_limit / 2)
         self._dev_conn.wait_for_motor_stop(self._axis)
 
     def set_speed(self, speed: float) -> None:
@@ -511,14 +511,14 @@ class _ASIStageAxis(microscope.abc.StageAxis):
         print("axis", self._axis)
         print("min=", self.position)
         self._dev_conn.reset_position(self._axis)
-        self.min_limit = self.position
-        print("minpos", self.min_limit)
+        self._min_limit = self.position
+        print("minpos", self._min_limit)
         self._dev_conn.homed = True
         # move to positive limit
         self._dev_conn.move_to_limit(self._axis, speed)
         self._dev_conn.wait_for_motor_stop(self._axis)
         print("max=", self.position)
-        self.max_limit = self.position
+        self._max_limit = self.position
         print(self.limits)
         return self.limits
 
