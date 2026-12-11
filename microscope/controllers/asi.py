@@ -37,7 +37,7 @@ from microscope import DeviceError, InitialiseError
 _logger = logging.getLogger(__name__)
 
 # Started to develop by copying from the ludl driver.
-# no support for filter, shutters, or slide loader as I dont have hardware
+# no support for filter, shutters, or slide loader as I don't have hardware
 
 # Note:
 # commands end in a '\r' but replies return ending in '\r\n'!
